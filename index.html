@@ -54,6 +54,8 @@ input[type=range]{flex:1;min-width:180px;accent-color:var(--teal)}
 .est{position:absolute;top:0;left:0;height:100%;background:var(--linea)}
 .real{position:absolute;top:0;left:0;height:100%;background:var(--teal)}
 .real.excede{background:var(--rojo)}
+.real.llevado{background:var(--ambar);opacity:.55}
+.real.llevado.excede{background:var(--rojo)}
 .cifra{font-size:12px;text-align:right;font-variant-numeric:tabular-nums;color:var(--tinta2)}
 .leyenda{font-size:12px;color:var(--gris);margin-top:10px}
 .sw{display:inline-block;width:11px;height:11px;vertical-align:-1px;margin-right:4px;border:1px solid var(--linea)}
@@ -169,7 +171,8 @@ para sostener la fecha es de <b>~11,4 h/semana</b>, no 8.
 <div class="barras" id="barras"></div>
 <p class="leyenda"><span class="sw" style="background:var(--linea)"></span>Estimado del plan
 &nbsp;&nbsp;<span class="sw" style="background:var(--teal)"></span>Real registrado
-&nbsp;&nbsp;<span class="sw" style="background:var(--rojo)"></span>Real por sobre lo estimado</p>
+&nbsp;&nbsp;<span class="sw" style="background:var(--rojo)"></span>Real por sobre lo estimado
+&nbsp;&nbsp;<span class="sw" style="background:var(--ambar);opacity:.55"></span>Bloque abierto: horas llevadas hasta hoy (no entran en «Medido hasta hoy»)</p>
 
 <div class="nota">
 <b>Por qué no se proyecta con el ratio medido.</b> Cuatro razones para esperar que caiga: los bloques de
@@ -391,7 +394,7 @@ const DATOS = {
         {id:"T29.5", t:"generar_ficha, el camino de vuelta del conversor (C37, sesión nocturna 2-3 sep)", h:4, e:"wip", c:"generar_ficha → convertir_ficha reproduce el mismo JSON para TODA lección de content/, no solo para la fixture l9 — hoy solo l9 lo hace: las otras 6 lecciones fallan por falta de «Versión:» en su JSON (D30/D72 nunca se les aplicó) y quedan como hallazgo, no como defecto del comando"}
       ]},
 
-    { id:"B10", nombre:"Reportería", ini:"2026-09-14", fin:"2027-02-28", real:null,
+    { id:"B10", nombre:"Reportería", ini:"2026-09-14", fin:"2027-02-28", real:null, llevado:26.2,
       nota:"D195, 23 nov 2026: el tiempo de conexión, la planificación por semana y el correo al apoderado (T10.1, T10.3 y T10.5 a T10.8, 24,5 h) se construyen después de marzo de 2027, sin fecha; siguen aprobadas. En enero y febrero no se trabaja. Prioridad de dirección. No se hace de corrido: la fase 1 va antes de la prueba de octubre y la fase 2 antes de la de noviembre. La regla central del módulo viene de un fracaso real: el avance se mide por unidad y lección, nunca por objetivo de aprendizaje, que es lo que volvió inservible el panel anterior del colegio. T10.0 se retiró de esta lista (C-3, auditoría del 28 ago 2026): era la misma tarea que T6.0, movida por D35 el 24 de agosto y ya cerrada en el Bloque 6 — este bloque la contaba dos veces.",
       tareas:[
         {id:"T10.1", t:"Después de marzo de 2027 (D195) · Permiso de UTP y medición de tiempo de conexión",          h:4.5,e:"todo", c:"Una hora de clase queda registrada como una fila con los minutos conectados, no como sesenta registros"},
@@ -417,7 +420,7 @@ const DATOS = {
         {id:"T10.21",t:"La base del logro al tocar la cifra: maqueta y construcción", h:2.5, e:"done", c:"La cifra que aparece coincide con el recálculo independiente"}
       ]},
 
-    { id:"B8", nombre:"Módulo de evaluación", ini:"2026-09-07", fin:"2026-11-13", real:null,
+    { id:"B8", nombre:"Módulo de evaluación", ini:"2026-09-07", fin:"2026-11-13", real:null, llevado:105.8,
       hito:"Prueba 2 · con nota",
       nota:"Replanteado el 30 sep 2026 (D133/C26, 83 h): reemplaza a Santillana Pleno. Primero una rebanada de punta a punta (T8.6, T8.9, T8.10, T8.11 y T8.14 en su versión delgada), luego el ensayo técnico con IV medio en octubre (T8.20) y después se ensancha. Ninguna pantalla se construye sin maqueta aprobada por Claudio (D135). La Prueba 2 de noviembre depende de este bloque (R10).",
       tareas:[
@@ -427,21 +430,21 @@ const DATOS = {
         {id:"T8.3", t:"Creación de evaluaciones por el profesor",       h:0, e:"cut", c:"Alcance retirado el 26 ago 2026: la creación real parte de un banco de ejercicios, que esta versión no contemplaba"},
         {id:"T8.4", t:"Rendición del estudiante, corrección en servidor",h:0, e:"cut", c:"Alcance retirado el 26 ago 2026 junto con el resto del módulo"},
         {id:"T8.5", t:"Resultados y distribución en el tablero",        h:0, e:"cut", c:"Alcance retirado el 26 ago 2026 junto con el resto del módulo"},
-        {id:"T8.6", t:"Banco de preguntas (noche 1: servidor; noche 2: pantallas del banco y del editor)", h:10, e:"wip", c:"Un profesor crea una pregunta con fórmula e imagen y la ve en su celular; editarla no cambia una prueba ya rendida"},
-        {id:"T8.7", t:"Permiso UTP, visado y gestión del banco, profesor que se retira", h:5, e:"wip", c:"Un colega no ve la pregunta hasta que la UTP la visa; su autor sí la usa antes"},
+        {id:"T8.6", t:"Banco de preguntas (noche 1: servidor; noche 2: pantallas del banco y del editor)", h:10, e:"done", c:"Un profesor crea una pregunta con fórmula e imagen y la ve en su celular; editarla no cambia una prueba ya rendida"},
+        {id:"T8.7", t:"Permiso UTP, visado y gestión del banco, profesor que se retira", h:5, e:"done", c:"Un colega no ve la pregunta hasta que la UTP la visa; su autor sí la usa antes"},
         {id:"T8.8", t:"Carga masiva de preguntas por planilla", h:5, e:"done", c:"Una planilla con una fila mala carga las buenas y dice cuál falló y por qué"},
-        {id:"T8.9", t:"Armado de la prueba (noche 1: servidor; noche 2: pantalla de armado)", h:9, e:"wip", c:"Dos alumnos con preguntas distintas tienen la misma cantidad por dificultad y OA y el mismo puntaje máximo; el profesor ve la prueba en formato celular antes de programarla"},
-        {id:"T8.10", t:"Programación por curso, horario, calendario, reabrir, aviso y menú «Pruebas»", h:6, e:"wip", c:"Sumar minutos en 1°A no cambia 1°B; un alumno de otro curso o antes de la hora no la abre"},
-        {id:"T8.11", t:"Rendición: una por pantalla, guardado por respuesta, retomar, cierre en el servidor, antiplagio", h:12, e:"wip", c:"Con el wifi cortado no se pierde nada; al apagar el celular sigue en otro equipo; ninguna clave llega al navegador"},
-        {id:"T8.12", t:"Monitor en vivo, +5 minutos y cerrar antes", h:5, e:"wip", c:"Dos veces +5 mueven el cierre 10 min; al cierre queda entregado quien no entregó"},
-        {id:"T8.13", t:"Compartir, congelar lo rendido y anular una pregunta", h:4, e:"wip", c:"Anular una pregunta recalcula dos cursos y muestra quién y cuándo"},
-        {id:"T8.14", t:"Resultados: liberar, vista del alumno sin nota, nota sugerida, NEE, planilla", h:6, e:"wip", c:"El alumno ve puntaje, respuestas, correctas y explicación, y ninguna nota; la planilla abre en Excel"},
-        {id:"T8.15", t:"Reportes por pregunta, OA, eje y habilidad, y agregados de la UTP", h:8, e:"wip", c:"La UTP ve el logro por OA de todos los 1° medios en Matemática"},
-        {id:"T8.16", t:"Ensayos PAES/SIMCE con puntaje referencial", h:3, e:"wip", c:"Con una tabla cargada, un ensayo muestra puntaje y categoría «referencial»"},
-        {id:"T8.17", t:"Marca NEE en la ficha del alumno", h:2, e:"wip", c:"Un profesor que no le hace clases al alumno no ve la marca"},
-        {id:"T8.18", t:"Cierre del año escolar, prueba de seguridad de la red y QA en tablet", h:5, e:"wip", c:"Ningún cuerpo de respuesta contiene una clave antes de liberar; la prueba del año anterior se reprograma sin mezclar resultados"},
+        {id:"T8.9", t:"Armado de la prueba (noche 1: servidor; noche 2: pantalla de armado)", h:9, e:"done", c:"Dos alumnos con preguntas distintas tienen la misma cantidad por dificultad y OA y el mismo puntaje máximo; el profesor ve la prueba en formato celular antes de programarla"},
+        {id:"T8.10", t:"Programación por curso, horario, calendario, reabrir, aviso y menú «Pruebas»", h:6, e:"done", c:"Sumar minutos en 1°A no cambia 1°B; un alumno de otro curso o antes de la hora no la abre"},
+        {id:"T8.11", t:"Rendición: una por pantalla, guardado por respuesta, retomar, cierre en el servidor, antiplagio", h:12, e:"done", c:"Con el wifi cortado no se pierde nada; al apagar el celular sigue en otro equipo; ninguna clave llega al navegador"},
+        {id:"T8.12", t:"Monitor en vivo, +5 minutos y cerrar antes", h:5, e:"done", c:"Dos veces +5 mueven el cierre 10 min; al cierre queda entregado quien no entregó"},
+        {id:"T8.13", t:"Compartir, congelar lo rendido y anular una pregunta", h:4, e:"done", c:"Anular una pregunta recalcula dos cursos y muestra quién y cuándo"},
+        {id:"T8.14", t:"Resultados: liberar, vista del alumno sin nota, nota sugerida, NEE, planilla", h:6, e:"done", c:"El alumno ve puntaje, respuestas, correctas y explicación, y ninguna nota; la planilla abre en Excel"},
+        {id:"T8.15", t:"Reportes por pregunta, OA, eje y habilidad, y agregados de la UTP", h:8, e:"done", c:"La UTP ve el logro por OA de todos los 1° medios en Matemática"},
+        {id:"T8.16", t:"Ensayos PAES/SIMCE con puntaje referencial", h:3, e:"done", c:"Con una tabla cargada, un ensayo muestra puntaje y categoría «referencial»"},
+        {id:"T8.17", t:"Marca NEE en la ficha del alumno", h:2, e:"done", c:"Un profesor que no le hace clases al alumno no ve la marca"},
+        {id:"T8.18", t:"Cierre del año escolar, prueba de seguridad de la red y QA en tablet", h:5, e:"done", c:"Ningún cuerpo de respuesta contiene una clave antes de liberar; la prueba del año anterior se reprograma sin mezclar resultados"},
         {id:"T8.19", t:"Imprimible de respaldo, sin la clave", h:2, e:"done", c:"La prueba impresa se lee bien en papel carta y no muestra la clave"},
-        {id:"T8.20", t:"Ensayo técnico con IV medio y prueba de carga de 140 min", h:1, e:"wip", c:"Un curso real de IV medio rinde de punta a punta sin perder respuestas y el cierre llega a todos"},
+        {id:"T8.20", t:"Ensayo técnico con IV medio y prueba de carga de 140 min", h:1, e:"done", c:"Un curso real de IV medio rinde de punta a punta sin perder respuestas y el cierre llega a todos"},
         {id:"T8.21", t:"Prueba de vocabulario: modelo, tipo, secciones y armado (C58)", h:7.5, e:"done", c:"Se crea una prueba de vocabulario con alternativas propias y un bloque de escritura, sin pasar por el banco"},
         {id:"T8.22", t:"Planilla de alternativas sin clasificación (C58)", h:1, e:"done", c:"Una planilla de 30 alternativas con una fila mala carga las buenas y dice cuál falló"},
         {id:"T8.23", t:"Rendición con bloques y casilleros (C58)", h:3, e:"done", c:"El alumno escribe sin pegar, no pierde nada sin conexión y no entrega bajo el mínimo"},
@@ -449,7 +452,7 @@ const DATOS = {
         {id:"T8.25", t:"Resultados de la prueba de vocabulario y lo que ve el alumno (C58)", h:2.5, e:"done", c:"No se libera con textos sin puntaje; el alumno ve sus textos y puntajes, sin nota"},
         {id:"T8.26", t:"Lo heredado: duplicar, compartir, vista previa, PDF, anular, NEE, año cerrado (C58)", h:1.5, e:"done", c:"La prueba de vocabulario se duplica, se comparte, sale en PDF y su NEE ajusta solo la escala"},
         {id:"T8.27", t:"E2E de punta a punta, seguridad de la red y tablet (C58)", h:1, e:"done", c:"El criterio funcional §6.1 recorrido en el navegador y verificado por Claudio el 14 oct 2026"},
-        {id:"T8.28", t:"Recorrido y tiempo por pregunta (C60)", h:9, e:"wip", c:"Con el wifi cortado el alumno pasa por cinco preguntas y al volver la conexión las cinco visitas aparecen en su recorrido con su hora; el Excel trae «Tiempo por pregunta»"},
+        {id:"T8.28", t:"Recorrido y tiempo por pregunta (C60)", h:9, e:"done", c:"Con el wifi cortado el alumno pasa por cinco preguntas y al volver la conexión las cinco visitas aparecen en su recorrido con su hora; el Excel trae «Tiempo por pregunta»"},
         {id:"T8.29", t:"Plantilla: formato «Texto», un solo ejemplo, sin columna Eje (C65)", h:1, e:"done", c:"Escribir 1/2 lo deja como 1/2; el ejemplo solo se rechaza por ser el ejemplo"},
         {id:"T8.30", t:"Carga: rechazo explicado de lo que Excel convirtió, OA contra catálogo, aviso de delimitador (C65)", h:3.5, e:"done", c:"Fecha, fórmula y OA 99 rechazados con su explicación; las demás filas cargan"},
         {id:"T8.31", t:"Guía única en PDF: procedimiento, notación completa y OA 1°–4° medio (C65, RF-EV-61)", h:4.5, e:"wip", c:"Mismo PDF desde cualquier banco; ejemplo idéntico a la plantilla; trae 2° medio"},
@@ -486,7 +489,7 @@ const DATOS = {
         {id:"T11.26", t:"Vigilancia de roles: gobierno/test_roles.py (D182 punto 13)", h:2.5, e:"done", c:"Un permiso inventado lo pone en rojo; una C sin línea Roles: lo pone en rojo"},
         {id:"T11.27", t:"El rol manda sobre la asignación docente (D188)", h:3, e:"done", c:"Quien pierde Profesor no aparece como profesora ni jefa en ninguna pantalla; la ficha del curso la marca; nada se borra y vuelve con el rol"},
       ]},
-    { id:"B9", nombre:"Producción 2027", ini:"2026-11-20", fin:"2026-12-31", real:null,
+    { id:"B9", nombre:"Producción 2027", ini:"2026-11-20", fin:"2026-12-31", real:null, llevado:6.9,
       nota:"D195, 23 nov 2026: se construye en la semana del 20 al 27 nov 2026; el cierre del año 2026 (export_year con la purga) es una operación de fines de diciembre y T9.3 va después de marzo de 2027. Texto anterior: Ventana dic 2026 – mar 2027: purga anual, ActivityReport por matrícula, filtro de período y consulta agregada de biblioteca. Añadido al panel el 3 sep 2026 (C-4, auditoría del 28 ago): existía en el Plan Técnico y no figuraba aquí. T9.1 se adelantó al Bloque 7 como T8.0 (D69, cerrada) y T9.5 ya se ejecutó como D29/T6.0 (Bloque 6, cerrada) — ninguna de las dos se cuenta de nuevo en este bloque.",
       tareas:[
         {id:"T9.2", t:"Definir el alcance de la purga anual y construir manage.py export_year (volcado + purga)", h:2,   e:"done", c:"Se exporta un año completo a archivo, se purga, y el archivo permite reconstruir lo exportado"},
@@ -496,7 +499,7 @@ const DATOS = {
         {id:"T9.7", t:"El profesor ve solo los cursos del año escolar vigente",                                    h:2,   e:"done", c:"Un profesor con un curso de 2026 y uno de 2027 ve en su inicio solo el que está dictando"},
         {id:"T9.8", t:"C77 · Al servidor llega solo el producto: versiones con git archive (D201)",                h:6,   e:"done", c:"La versión desplegada no trae documentos, decisiones, fuentes de lecciones, pruebas ni .git; ensayo completo en verde"}
       ]},
-    { id:"B12", nombre:"Paquete Editorial Santillana", ini:"2026-10-06", fin:"2026-12-19", real:null,
+    { id:"B12", nombre:"Paquete Editorial Santillana", ini:"2026-10-06", fin:"2026-12-19", real:23.75,
       nota:"Aprobado por D70/C28 el 27 ago 2026: 62 h de alcance NUEVO, no corrección. Posterior al Bloque 7. Hasta el 29 de agosto no existía ni en el Plan Técnico ni en este panel, así que dirección nunca lo vio.",
       tareas:[
         {id:"T12.1", t:"Ajustes al contrato vigente: cursiva, fuente, imagen en nota, idea clave, insignia", h:6.5, e:"done", c:"Las cinco entran por el validador y se ven en el navegador real"},
@@ -609,7 +612,7 @@ const DATOS = {
         {id:"T18.31", t:"Flecha y flecha doble en las figuras (RF-PIZ-27)", h:2.5, e:"done", c:"Punta abierta donde termina el trazo, o en los dos extremos"},
         {id:"T18.32", t:"El tamaño del texto se ve en la barra y un texto escrito cambia de tamaño (RF-PIZ-27)", h:2, e:"done", c:"«Agrandar» y «Achicar» junto al texto seleccionado; Deshacer lo cubre"}
       ]},
-    { id:"B17", nombre:"Módulo UTP", ini:"2026-11-10", fin:"2027-02-26", real:null,
+    { id:"B17", nombre:"Módulo UTP", ini:"2026-11-10", fin:"2027-02-26", real:null, llevado:47.4,
       nota:"C62 / D171 (aprobada el 4 nov 2026, 24 h) y C66 / D175 (aprobada el 9 nov 2026, ampliada el 10 nov a 32,5 h). Especificación: Requerimientos_Modulo_UTP_LMS_Nahuel.md v1.5. Fechas provisorias. Primer tramo (T17.2 a T17.7 y T17.13) en construcción desde el 10 nov 2026, en sesiones encadenadas. T17.1 depende de T10.2; T17.12, de la etapa 3 de C59; T17.8, de la sesión de roles (C68).",
       tareas:[
         {id:"T17.1", t:"Inicio de la UTP: celda de pruebas junto a la del libro y avisos (RF-UTP-1 a 4)", h:2.5, e:"done", c:"Con dos pruebas liberadas (50 % y 70 %) y una sin liberar, la celda dice 60 % y «2 pruebas», en ámbar, junto al avance y el logro del libro"},
@@ -755,18 +758,25 @@ function proyectar(){
 
 // --- 3. barras de horas
 function pintarBarras(){
-  const max = Math.max(...DATOS.bloques.map(b=>Math.max(b.estimado, b.real||0)));
+  // Un bloque abierto lleva `llevado:` (horas del registro hasta hoy) en vez de
+  // `real:`. Se dibuja en otro tono y no entra en EST_CERRADO ni en REAL_TOTAL.
+  const max = Math.max(...DATOS.bloques.map(b=>Math.max(b.estimado, b.real||0, b.llevado||0)));
   $("#barras").innerHTML = DATOS.bloques.map(b=>{
     const est = b.estimado/max*100;
-    const real = b.real!=null ? b.real/max*100 : 0;
-    const excede = b.real!=null && b.real > b.estimado;
+    const abierto = b.real==null && b.llevado!=null;
+    const h = b.real!=null ? b.real : (abierto ? b.llevado : null);
+    const ancho = h!=null ? h/max*100 : 0;
+    const excede = h!=null && h > b.estimado;
+    const cifra = b.real!=null ? `<b>${num(b.real)}</b> / ${num(b.estimado)} h`
+                : abierto ? `<span title="Bloque abierto: horas registradas hasta hoy">${num(b.llevado)} / ${num(b.estimado)} h</span>`
+                : `— / ${num(b.estimado)} h`;
     return `<div class="fila">
       <div class="nom">${b.id} · ${b.nombre}</div>
       <div class="pista">
         <div class="est" style="width:${est}%"></div>
-        ${b.real!=null?`<div class="real ${excede?"excede":""}" style="width:${real}%"></div>`:""}
+        ${h!=null?`<div class="real ${abierto?"llevado":""} ${excede?"excede":""}" style="width:${ancho}%"></div>`:""}
       </div>
-      <div class="cifra">${b.real!=null? `<b>${num(b.real)}</b> / ${num(b.estimado)} h` : `— / ${num(b.estimado)} h`}</div>
+      <div class="cifra">${cifra}</div>
     </div>`;
   }).join("") + `<div class="fila" style="border-top:1px solid var(--linea);margin-top:8px;padding-top:10px">
       <div class="nom"><b>Medido hasta hoy</b></div>
