@@ -241,8 +241,8 @@ cifras que se comunican. Se quitan de aquí cuando se corrijan en los documentos
    Estados de tarea: "done" | "wip" | "todo" | "cut"
    ═══════════════════════════════════════════════════════════════════ */
 const DATOS = {
-  actualizado: "2026-11-25",
-  hoy:         "2026-11-25",   // dejar igual a actualizado; permite congelar el panel para imprimir
+  actualizado: "2026-12-01",
+  hoy:         "2026-12-01",   // dejar igual a actualizado; permite congelar el panel para imprimir
   semana1:     "2026-07-27",   // lunes de la semana 1 del plan
   piloto:      "2026-10-05",   // Prueba 1 en IV medio (antes: piloto 2 basico 2 nov)
   mvp:         "2026-11-09",   // Prueba 2 en IV medio: el curso egresa a mediados de nov
@@ -368,7 +368,7 @@ const DATOS = {
         {id:"T7.5", t:"Copia del respaldo fuera del servidor", h:0.5, e:"done", c:"Se restaura una copia descargada desde el destino externo, no desde el propio servidor"}
       ]},
 
-    { id:"B13", nombre:"Piezas de maquetación del libro", ini:"2026-08-28", fin:"2026-08-28", real:7.25,
+    { id:"B13", nombre:"Piezas de maquetación del libro", ini:"2026-08-28", fin:"2026-11-30", real:8.25,
       nota:"Prioridad máxima, y existe porque no existía: el documento que se le entregó al creador de contenido le promete doce piezas para armar una página, y el software acepta cuatro. Las otras ocho no se ignoran, la carga las rechaza, así que hoy el creador no puede entregar una lección que entre al sistema. Se detectó el 28 de agosto comparando el software contra ese documento. El contenido es la restricción del proyecto, no el desarrollo. OJO: las fechas de los demás bloques de este panel están corridas sobre el calendario anterior, ya cancelado, y su corrección está pendiente; las de este bloque sí son las reales.",
       tareas:[
         {id:"T13.1", t:"Cuatro piezas simples: lista, concepto, alerta y síntesis",     h:6,   e:"done", c:"Las cuatro se declaran en una ficha y se ven según la guía de estilo; el título de la síntesis lo pone el sistema, no el contenido"},
@@ -377,7 +377,8 @@ const DATOS = {
         {id:"T13.4", t:"Tabla de datos",                                                h:3,   e:"done", c:"Una fila con menos celdas que columnas es rechazada al cargar; una tabla ancha se desplaza dentro de su propia caja sin mover la página"},
         {id:"T13.5", t:"Tarjetas de repaso que se dan vuelta",                          h:3,   e:"done", c:"Dar vuelta una tarjeta no mueve las demás, y no queda registrada como respuesta del alumno: no es una actividad"},
         {id:"T13.6", t:"Etiqueta de página y pie de figura",                            h:2, e:"done", c:"Una etiqueta fuera de la lista permitida se rechaza; el contenido que ya está cargado, que no la declara, sigue cargando"},
-        {id:"T13.7", t:"Retiro de la detección de cajas por texto y verificación cruzada", h:1.5, e:"done", c:"La apariencia deja de depender de las palabras que eligió el creador, y la misma pieza se ve igual en dos asignaturas distintas"}
+        {id:"T13.7", t:"Retiro de la detección de cajas por texto y verificación cruzada", h:1.5, e:"done", c:"La apariencia deja de depender de las palabras que eligió el creador, y la misma pieza se ve igual en dos asignaturas distintas"},
+        {id:"T13.8", t:"C78 · El ejemplo resuelto sobre la página (D202)",                h:2,   e:"done", c:"El ejemplo no tiene fondo, borde ni sombra, y una franja sepia lleva el número, la etiqueta y el título"},
       ]},
 
     { id:"C29", nombre:"Conversor de fichas y vista previa del creador", ini:"2026-09-02", fin:"2026-09-02", real:5.5,
@@ -492,7 +493,8 @@ const DATOS = {
         {id:"T9.3", t:"Después de marzo de 2027 (D195) · ActivityReport pasa a FK a Enrollment; unicidad (enrollment, activity_id)",                  h:3,   e:"todo", c:"Un alumno que repite el curso rehace la misma actividad y quedan dos reportes, no uno pisado"},
         {id:"T9.4", t:"Filtro de período en la autorización del endpoint de reporte y en la biblioteca",           h:1.5, e:"done", c:"Un alumno de 3° en 2028 no ve el libro de 2° 2027 en su biblioteca"},
         {id:"T9.6", t:"Consulta agregada de progreso por unidad (elimina el N+1 de la biblioteca)",                h:0.5, e:"done", c:"La biblioteca hace un número constante de consultas, no una por unidad"},
-        {id:"T9.7", t:"El profesor ve solo los cursos del año escolar vigente",                                    h:2,   e:"done", c:"Un profesor con un curso de 2026 y uno de 2027 ve en su inicio solo el que está dictando"}
+        {id:"T9.7", t:"El profesor ve solo los cursos del año escolar vigente",                                    h:2,   e:"done", c:"Un profesor con un curso de 2026 y uno de 2027 ve en su inicio solo el que está dictando"},
+        {id:"T9.8", t:"C77 · Al servidor llega solo el producto: versiones con git archive (D201)",                h:6,   e:"done", c:"La versión desplegada no trae documentos, decisiones, fuentes de lecciones, pruebas ni .git; ensayo completo en verde"}
       ]},
     { id:"B12", nombre:"Paquete Editorial Santillana", ini:"2026-10-06", fin:"2026-12-19", real:null,
       nota:"Aprobado por D70/C28 el 27 ago 2026: 62 h de alcance NUEVO, no corrección. Posterior al Bloque 7. Hasta el 29 de agosto no existía ni en el Plan Técnico ni en este panel, así que dirección nunca lo vio.",
@@ -532,7 +534,7 @@ const DATOS = {
         {id:"T14.3", t:"Notas y «Mis apuntes» en el drawer", h:4, e:"done", c:"Tocar una marca ofrece Nota y Quitar; la nota sobrevive a la recarga; la lista del drawer coincide con las marcas de la página"},
         {id:"T14.4", t:"E2E, Guía §10 y documentación (D106, C43 a la cifra, criterios, Requerimientos v1.2)", h:1, e:"done", c:"Suite en verde; cada RF-AN citado por un test (D93)"}
       ]},
-    { id:"B15", nombre:"Cerrar la revisión de las respuestas abiertas", ini:"2026-09-10", fin:"2026-11-10", real:8.2,
+    { id:"B15", nombre:"Cerrar la revisión de las respuestas abiertas", ini:"2026-09-10", fin:"2026-11-27", real:12.1,
       nota:"C44 / D109 + D110, 10 sep 2026. Salió de dos preguntas de sala de clases de Claudio, analizadas antes de tocar código por instrucción suya. La primera destapó un defecto contra D53: la matriz numeraba el ejercicio por página y el libro por lección, así que un alumno que decía «no entiendo la 12» mandaba al profesor a buscar un 12 que en la matriz no existía. La segunda, que «por revisar» era el único de los cinco estados de RFP-8.1 sin transición de salida: el sistema marcaba la respuesta abierta y nadie podía cerrarla, el aviso del inicio era un contador que solo subía y su botón «Corregir» no corregía. Cuatro respuestas de Claudio: sin puntaje, fuera de las estadísticas, firme sobre lo leído y solo registro del profesor — lo que mantiene esto fuera de la Ley 21.719 y deja C26 intacta. NO cerrado: las ocho tareas están comiteadas y con horas, los E2E se corrieron llevando el árbol al entorno de la sesión (17 nuevos de C44/C45 + 160 de la suite) y CLAUDIO VERIFICÓ EN EL NAVEGADOR REAL el 10 sep 2026 —numeración, pantalla de revisión, los cuatro niveles, los dos modos de la matriz y la línea separadora—. Las ocho tareas están en `done`: la corrida oficial en Windows/Postgres dio 1013 passed y 1 failed, y ese único rojo era del test de anotaciones de C43 (pulsaba un botón sin abrir el drawer), corregido en el momento. El BLOQUE sigue abierto: el criterio funcional B15 vence el 9 de octubre, después de la Prueba 1, porque antes no hay respuestas reales que revisar. Nota de la corrida: de los cuatro E2E que fallaban en el entorno de la sesión, tres pasan en Windows — eran del entorno, no defectos. Cuatro E2E quedaron en rojo y ninguno es de C44: el drawer de «Mis apuntes» (C43), la pastilla lateral del lector, el «continuar donde quedaste» del alumno y el scroll horizontal a 768 px de la topbar. Criterio funcional B15 pendiente al 9 oct: después de la Prueba 1, revisar el curso completo en una sesión, poder decir al terminar cuántos lograron sin abrir otra pantalla, y que al día siguiente el inicio no lo vuelva a pedir. AMPLIADO el mismo día por C45 (D111, D112), con lo que Claudio encontró probándolo: el botón de revisar no aportaba nada y ahora registra un nivel de logro con la escala del colegio (L/ML/PL/NL), sin nota y fuera del cálculo; la pantalla escondía lo revisado y por eso parecía que se borraba; y la celda de la matriz dejó de ser un enlace que perdía al alumno. Los dos defectos los encontró una persona usando el sistema, no los 27 tests. C67 / D180, 9 y 10 nov 2026: la matriz y la insignia miden logro solo en la alternativa única y el quiz; el resto se sigue como terminada, en proceso o sin iniciar (T15.9 a T15.12, 3,7 h reales).",
       tareas:[
         {id:"T15.1", t:"Una sola serie de numeración de ejercicio (D109): lector, matriz, alertas y CSV", h:1.5, e:"done", c:"La misma actividad, por el camino del libro y por el de la matriz, devuelve el mismo número — test cruzado, no dos tests contra su propia convención"},
@@ -546,7 +548,16 @@ const DATOS = {
         {id:"T15.9", t:"Clasificación por tipo: logro en alternativa única y quiz; terminada, en proceso y por revisar en el resto (D180)", h:3.5, e:"done", c:"Una order fallada con intentos por delante sale en proceso y agotada sale terminada, nunca ✗; la fila Clase da logro con color solo en alternativa única y quiz"},
         {id:"T15.10", t:"Matriz e insignia según la maqueta D180_01 v2", h:2.5, e:"done", c:"Lo que se ve coincide con la maqueta; E2E de la celda terminada y de la insignia de una actividad que no mide logro"},
         {id:"T15.11", t:"Profesor v2.6, Reportería v1.6, UTP v1.2, D180, C67, gobierno, horas", h:1, e:"done", c:"Suite en verde; RFP-8.1 enmendado citado por un test (D93)"},
-        {id:"T15.12", t:"Maqueta D180_01 (D135)", h:0.5, e:"done", c:"Aprobada por Claudio antes de construir la pantalla"}
+        {id:"T15.12", t:"Maqueta D180_01 (D135)", h:0.5, e:"done", c:"Aprobada por Claudio antes de construir la pantalla"},
+        {id:"T15.13", t:"C74 · El puntaje que viaja al navegador (D191)", h:1.5, e:"done", c:"Con intentos por delante y sin el puntaje completo, la respuesta del servidor no trae el puntaje"},
+        {id:"T15.14", t:"C74 · El reintento y los mensajes del alumno (D191)", h:2.5, e:"done", c:"Ningún tipo dice que todo está correcto sin el puntaje completo, y todos ofrecen el reintento"},
+        {id:"T15.15", t:"C74 · El resultado real en la celda terminada (D191)", h:1, e:"done", c:"La celda terminada muestra el resultado con el cursor, el dedo o el teclado; el CSV no lo trae"},
+        {id:"T15.16", t:"C74 · Profesor v2.11, Guía de Estilo §5.1 y §8.16, C74 y horas", h:1, e:"done", c:"Suite en verde; RFP-8.1 enmendado citado por un test"},
+        {id:"T15.17", t:"C76 · La pista y la retroalimentación en los ocho tipos (D200)", h:2, e:"done", c:"La pista con un intento disponible y la frase de incorrecto al agotarlos, en las ocho actividades que se corrigen solas"},
+        {id:"T15.18", t:"C76 · La revisión por ítem y la justificación (D200)", h:3, e:"done", c:"Al agotar los intentos cada ítem queda marcado, y el verdadero o falso y la respuesta de varios campos muestran su justificación"},
+        {id:"T15.19", t:"C76 · El libro del estudiante según la maqueta D200", h:4.5, e:"done", c:"Las tres cajas se ven igual en los ocho tipos y se reponen al recargar, como en la maqueta"},
+        {id:"T15.20", t:"C76 · Pruebas en el navegador (D200)", h:2.5, e:"done", c:"Una prueba por componente con la recarga y una cruzada entre los ocho tipos, en verde"},
+        {id:"T15.21", t:"C76 · Brief v29, contrato, Guía de Estilo v3.14 y horas", h:2, e:"done", c:"Los documentos dicen lo que hace el sistema; la prueba del Brief pasa con los bloques nuevos"}
       ]},
     { id:"B16", nombre:"Flujo Editorial de Contenido", ini:"2026-09-14", fin:"2026-10-19", real:15,
       nota:"C46 / D115, D116, D117 — aprobada el 14 sep 2026, 67 h (58 nuevas + 9 adelantadas de C25). El creador entrega, un revisor por asignatura observa o aprueba, un aprobador carga por tanda, sin que Claudio pase por la terminal ni el Admin. Bloque agregado al Panel el 15 sep por el auditor C35: llevaba 13 commits (RFE-1 a RFE-6) sin figurar aquí, en el Plan ni en la Cola. El fin es estimado a 13,5 h/semana desde el 14 sep, no una fecha comprometida. Ninguna tarea tiene horas en Registro_Horas todavía; el criterio funcional B16 falta en gobierno/criterios_funcionales.py (lo escribe Claudio, D98).",
