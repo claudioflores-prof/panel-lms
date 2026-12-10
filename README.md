@@ -1,27 +1,18 @@
 # Panel de estado — cómo mantenerlo y publicarlo
 
-Panel de una página para contrastar el avance real contra el plan. Autocontenido: un solo `index.html`, sin dependencias, sin servidor. Se abre con doble clic.
+Panel de una página con lo que está hecho y lo que falta por programar. Autocontenido: un solo `index.html`, sin dependencias, sin servidor. Se abre con doble clic.
 
 ---
 
-## 1. Las dos vistas
+## 1. Qué muestra
 
-**El panel tiene UNA sola vista desde el 29 ago 2026 (D92).** Hitos, proyección de fecha, calendario de bloques, tareas con su criterio de término y los pendientes, todo junto. Antes abría en un «Resumen ejecutivo» y escondía el detalle tras `?v=full`: esa separación existía para dirección, que **no abre el panel** — sigue los tres compromisos de marzo (D91). Mantener dos vistas era una cosa más que actualizar sin ningún lector al otro lado.
-porcentaje de avance, línea de contenido, riesgos y decisiones pendientes. Sin detalle de tareas.
+**Desde el 1 dic 2026, solo lo hecho y lo que falta por programar** (pedido de Claudio: el panel es suyo y nadie más lo mira). Tres cifras arriba —tareas hechas, por programar y para después de marzo de 2027— y tres listas:
 
-El botón **Vista completa** agrega las 41 tareas con su criterio de término y las inconsistencias detectadas
-en el plan. La vista queda registrada en la URL:
+- **Por programar:** las tareas `wip` y `todo` de cada bloque, con su criterio de término.
+- **Después de marzo de 2027:** las tareas cuyo título empieza con «Después de marzo de 2027» (D195). Salen solas de la lista anterior por ese prefijo.
+- **Hecho:** cada bloque plegado, con sus tareas cerradas.
 
-- <https://claudioflores-prof.github.io/panel-lms/> → resumen ejecutivo (para dirección)
-
-El botón **Copiar link de esta vista** te da la dirección con la vista que estás viendo, para mandar a cada
-audiencia la que corresponde. Imprimir (`Ctrl+P`) respeta la vista activa: el resumen ejecutivo sale en
-formato de reunión, sin controles ni tablas de tareas.
-
-**Por qué importa el orden.** El resumen es el estado por defecto a propósito: si dirección entra y lo primero
-que ve son 41 tareas, la conversación se va al detalle de ejecución en vez de a las decisiones que solo ellos
-pueden tomar. El detalle sigue estando a un clic para quien lo pida — la transparencia no se pierde, solo deja
-de ser lo primero.
+Las tareas `cut` no se muestran. Ya no hay horas reales contra estimadas, proyección de fechas, calendario, riesgos ni inconsistencias: se retiraron con el resto del panel anterior. El campo `real:` de cada bloque y la `h` de cada tarea siguen en `DATOS` (los usa `cerrar.bat`), pero no se dibujan.
 
 ---
 
@@ -130,10 +121,3 @@ Panel_Estado/
 
 Misma convención que `MockUP/`.
 
----
-
-## 5. Advertencia sobre las cifras
-
-Las horas pendientes son **estimaciones del plan técnico**, no compromisos. La única medición real hasta ahora es la del Bloque 0, y es del bloque más automatizable del proyecto — el panel lo dice explícitamente para que nadie proyecte con ese ratio.
-
-La sección "Inconsistencias detectadas en el plan" documenta cuatro desalineaciones entre el plan y el registro de horas. Cuando se corrijan en los documentos fuente, hay que quitarlas de aquí.

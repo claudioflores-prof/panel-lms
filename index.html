@@ -4,254 +4,96 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Panel de estado — MVP LMS</title>
+<title>Panel de desarrollo</title>
 <style>
 :root{
   --tinta:#111111; --tinta2:#3d3d3d; --linea:#dcdcd6; --papel:#ffffff; --papel2:#f6f5f1;
-  --teal:#0F5F5C; --teal-cl:#d3e6e4; --ambar:#B45309; --ambar-cl:#fbe8d3;
-  --rojo:#9b1c1c; --rojo-cl:#f7dede; --gris:#8a8a84;
+  --teal:#0F5F5C; --teal-cl:#d3e6e4; --ambar:#B45309; --ambar-cl:#fbe8d3; --gris:#8a8a84;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--papel);color:var(--tinta);
   font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
-.wrap{max-width:1060px;margin:0 auto;padding:28px 20px 80px}
+.wrap{max-width:960px;margin:0 auto;padding:28px 16px 80px}
 h1{font-size:26px;margin:0 0 4px;letter-spacing:-.02em}
-h2{font-size:18px;margin:44px 0 6px;padding-bottom:7px;border-bottom:2px solid var(--tinta);letter-spacing:-.01em}
-h3{font-size:14px;margin:22px 0 8px;color:var(--tinta2);text-transform:uppercase;letter-spacing:.06em}
-p{margin:8px 0}
+h2{font-size:18px;margin:40px 0 12px;padding-bottom:7px;border-bottom:2px solid var(--tinta);letter-spacing:-.01em}
+h2 .n{font-weight:400;color:var(--gris);font-size:15px;margin-left:6px}
 .sub{color:var(--gris);font-size:13px;margin:0 0 22px}
-.aud{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
-  padding:3px 8px;border-radius:3px;background:var(--papel2);color:var(--tinta2);border:1px solid var(--linea);
-  vertical-align:middle;margin-left:10px}
 
-/* ---- Cabecera de hitos ---- */
-.hitos{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:22px 0}
-.hito{border:1px solid var(--linea);border-top:4px solid var(--teal);padding:14px 15px;background:var(--papel)}
-.hito.alerta{border-top-color:var(--ambar)}
-.hito.riesgo{border-top-color:var(--rojo)}
-.hito .k{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--gris)}
-.hito .v{font-size:27px;font-weight:700;letter-spacing:-.02em;margin:3px 0 1px}
-.hito .n{font-size:12px;color:var(--tinta2);line-height:1.4}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.cifra{border:1px solid var(--linea);border-top:4px solid var(--teal);padding:12px 14px}
+.cifra.falta{border-top-color:var(--ambar)}
+.cifra.despues{border-top-color:var(--linea)}
+.cifra .k{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--gris)}
+.cifra .v{font-size:28px;font-weight:700;letter-spacing:-.02em;margin:2px 0 0}
+.cifra .d{font-size:12px;color:var(--tinta2)}
 
-/* ---- Controles ---- */
-.panelctl{background:var(--papel2);border:1px solid var(--linea);padding:16px 18px;margin:18px 0}
-.ctl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0}
-.ctl label{font-size:13px;font-weight:600;min-width:190px}
-input[type=range]{flex:1;min-width:180px;accent-color:var(--teal)}
-.valor{font-variant-numeric:tabular-nums;font-weight:700;min-width:74px;text-align:right;font-size:15px}
-.chk{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:10px}
-.chk input{accent-color:var(--teal);width:16px;height:16px}
-.veredicto{margin-top:14px;padding:12px 14px;border-left:4px solid var(--teal);background:var(--papel);font-size:14px}
-.veredicto.alerta{border-left-color:var(--ambar)}
-.veredicto.riesgo{border-left-color:var(--rojo)}
-.veredicto b{font-weight:700}
+.bloque{border:1px solid var(--linea);margin:10px 0}
+.bcab{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--papel2);flex-wrap:wrap}
+.bcab .nom{font-weight:600;font-size:15px;flex:1;min-width:200px}
+.bcab .cuenta{font-size:12px;color:var(--tinta2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.barra{width:120px;height:8px;background:var(--linea);border-radius:4px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--teal)}
+ul.tareas{list-style:none;margin:0;padding:0}
+ul.tareas li{display:grid;grid-template-columns:64px 1fr auto;gap:10px;padding:9px 14px;border-top:1px solid #efeee9;font-size:14px}
+.tid{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--tinta2);padding-top:2px}
+.crit{display:block;font-size:12px;color:var(--gris);margin-top:2px}
+.pill{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:9px;align-self:start;white-space:nowrap}
+.pill.wip{background:var(--ambar);color:#fff}
+.pill.todo{background:var(--papel2);color:var(--gris);border:1px solid var(--linea)}
 
-/* ---- Barras horas ---- */
-.barras{margin-top:10px}
-.fila{display:grid;grid-template-columns:172px 1fr 92px;gap:10px;align-items:center;padding:5px 0}
-.fila .nom{font-size:13px;color:var(--tinta2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pista{position:relative;height:22px;background:var(--papel2);border:1px solid var(--linea)}
-.est{position:absolute;top:0;left:0;height:100%;background:var(--linea)}
-.real{position:absolute;top:0;left:0;height:100%;background:var(--teal)}
-.real.excede{background:var(--rojo)}
-.real.llevado{background:var(--ambar);opacity:.55}
-.real.llevado.excede{background:var(--rojo)}
-.cifra{font-size:12px;text-align:right;font-variant-numeric:tabular-nums;color:var(--tinta2)}
-.leyenda{font-size:12px;color:var(--gris);margin-top:10px}
-.sw{display:inline-block;width:11px;height:11px;vertical-align:-1px;margin-right:4px;border:1px solid var(--linea)}
-
-/* ---- Timeline ---- */
-.tl{position:relative;margin-top:14px;border-top:1px solid var(--linea);padding-top:8px}
-.tlfila{display:grid;grid-template-columns:172px 1fr;gap:10px;align-items:center;padding:3px 0}
-.tlpista{position:relative;height:20px;background:var(--papel2)}
-.tlbar{position:absolute;top:2px;height:16px;background:var(--teal-cl);border:1px solid var(--teal);
-  font-size:10px;line-height:14px;text-align:center;color:var(--teal);overflow:hidden;white-space:nowrap}
-.tlbar.hecho{background:var(--teal);color:#fff}
-.tlbar.opc{background:var(--ambar-cl);border-color:var(--ambar);color:var(--ambar)}
-.marca{position:absolute;top:0;bottom:0;width:2px;background:var(--rojo);z-index:3}
-.marca.hoy{background:var(--tinta)}
-.tlejes{display:grid;grid-template-columns:172px 1fr;gap:10px;margin-top:4px}
-.tlmeses{position:relative;height:18px;font-size:11px;color:var(--gris)}
-.tlmes{position:absolute;top:0;border-left:1px solid var(--linea);padding-left:3px}
-
-/* ---- Tablero de tareas ---- */
-details{border:1px solid var(--linea);margin:7px 0;background:var(--papel)}
-summary{cursor:pointer;padding:10px 14px;font-size:14px;font-weight:600;display:flex;
-  align-items:center;gap:10px;list-style:none;user-select:none}
+details{border:1px solid var(--linea);margin:6px 0}
+summary{cursor:pointer;padding:9px 14px;font-size:14px;display:flex;align-items:center;gap:10px;list-style:none;flex-wrap:wrap}
 summary::-webkit-details-marker{display:none}
 summary::before{content:"▸";color:var(--gris);font-size:12px}
 details[open] summary::before{content:"▾"}
-.pill{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:9px;margin-left:auto}
-.pill.done{background:var(--teal);color:#fff}
-.pill.wip{background:var(--ambar);color:#fff}
-.pill.todo{background:var(--papel2);color:var(--gris);border:1px solid var(--linea)}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--gris);
-  padding:8px 14px;border-top:1px solid var(--linea);font-weight:600}
-td{padding:8px 14px;border-top:1px solid #efeee9;vertical-align:top}
-td.id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;white-space:nowrap;width:56px}
-td.h{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;width:62px}
-td.est{width:96px}
-tr.hecha td{color:var(--gris)}
-tr.hecha td.id::after{content:" ✓";color:var(--teal);font-weight:700}
-tr.cortada td{color:var(--gris);text-decoration:line-through}
-.crit{font-size:12px;color:var(--gris);display:block;margin-top:3px}
-
-/* ---- Bloques de texto ---- */
-.nota{border-left:3px solid var(--linea);padding:2px 0 2px 14px;margin:14px 0;font-size:14px;color:var(--tinta2)}
-.nota.ojo{border-left-color:var(--ambar)}
-.nota.stop{border-left-color:var(--rojo)}
-ul{margin:8px 0;padding-left:20px} li{margin:5px 0;font-size:14px}
-.riesgos{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
-.riesgos th,.riesgos td{border:1px solid var(--linea);padding:8px 10px;text-align:left;vertical-align:top}
-.riesgos th{background:var(--papel2)}
-.sem{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
-.sem.a{background:var(--rojo)} .sem.m{background:var(--ambar)} .sem.b{background:var(--teal)}
-footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--linea);font-size:12px;color:var(--gris)}
-
-/* .solofull era el texto que solo se veia en la vista completa. Con una sola
-   vista (D92) siempre se muestra. */
-.solofull{display:inline}
-
-@media print{
-  .panelctl input,.panelctl .chk{display:none}
-  details{break-inside:avoid} details:not([open]){display:block}
-  section[hidden]{display:none !important}
-}
-@media (max-width:640px){
-  .fila,.tlfila,.tlejes{grid-template-columns:104px 1fr} .fila .cifra{display:none}
-  .ctl label{min-width:100%}
+summary .nom{flex:1;font-weight:600;min-width:180px}
+summary .cuenta{font-size:12px;color:var(--gris);font-variant-numeric:tabular-nums}
+.cerrado{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:9px;background:var(--teal);color:#fff}
+details ul.tareas li{grid-template-columns:64px 1fr;color:var(--tinta2)}
+.vacio{color:var(--gris);font-size:14px}
+@media (max-width:560px){
+  ul.tareas li{grid-template-columns:1fr auto} .tid{grid-column:1/-1;padding:0}
+  details ul.tareas li{grid-template-columns:1fr}
+  .barra{width:80px}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
 
+<h1>Panel de desarrollo</h1>
+<p class="sub">Actualizado el <b id="fecha-act"></b></p>
 
-<h1>MVP LMS — panel de estado</h1>
-<p class="sub">Libros interactivos · 1° medio (marzo 2027) y IV medio (pruebas de oct y nov) · Actualizado el <b id="fecha-act"></b><span class="solofull"> · Este panel se edita a mano en el bloque <code>DATOS</code> del código fuente.</span></p>
+<div class="cifras" id="cifras"></div>
 
-<!-- ============ 1. HITOS ============ -->
-<div class="hitos" id="hitos"></div>
-
-<!-- ============ 2. PROYECCIÓN ============ -->
-<section data-v="ambos">
-<h2>¿Se llega a la fecha del piloto?<span class="aud">Dirección</span></h2>
-<p>Mueve el control para ver cuántas horas semanales de desarrollo hacen falta. La proyección usa las horas
-estimadas del plan para las tareas que aún no están cerradas.</p>
-
-<div class="panelctl">
-  <div class="ctl">
-    <label for="vel">Horas de desarrollo por semana</label>
-    <input type="range" id="vel" min="4" max="18" step="0.5" value="8">
-    <span class="valor" id="vel-v">8 h</span>
-  </div>
-  <div class="chk">
-    <input type="checkbox" id="b8"><label for="b8">Incluir el módulo de evaluación (Bloque 8, 20 h) — candidato a diferirse</label>
-  </div>
-  <div class="chk">
-    <input type="checkbox" id="gest"><label for="gest">Sumar las 42 h de gestión, que compiten por las mismas horas</label>
-  </div>
-  <div class="veredicto" id="veredicto"></div>
-</div>
-
-<div class="nota ojo">
-<b>La cifra que importa.</b> Con 8 h/semana de desarrollo puro, la capacidad hasta el 2 de noviembre es de
-<b>101,7 h</b> frente a <b>103,5 h</b> pendientes: alcanza al filo y sin ningún margen. Pero las 42 h de gestión
-del proyecto salen de las mismas semanas y equivalen a 3,3 h/semana adicionales. La dedicación total honesta
-para sostener la fecha es de <b>~11,4 h/semana</b>, no 8.
-</div>
+<section>
+<h2>Por programar<span class="n" id="n-falta"></span></h2>
+<div id="falta"></div>
 </section>
 
-<!-- ============ 3. HORAS REAL VS PLAN ============ -->
-<section data-v="ambos">
-<h2>Horas: reales contra estimadas<span class="aud">Desarrollo · Dirección</span></h2>
-<p>Solo hay una medición cerrada. El bloque medido es el más automatizable del proyecto, así que su ratio
-<b>no se extrapola</b> a lo que viene.</p>
-<div class="barras" id="barras"></div>
-<p class="leyenda"><span class="sw" style="background:var(--linea)"></span>Estimado del plan
-&nbsp;&nbsp;<span class="sw" style="background:var(--teal)"></span>Real registrado
-&nbsp;&nbsp;<span class="sw" style="background:var(--rojo)"></span>Real por sobre lo estimado
-&nbsp;&nbsp;<span class="sw" style="background:var(--ambar);opacity:.55"></span>Bloque abierto: horas llevadas hasta hoy (no entran en «Medido hasta hoy»)</p>
-
-<div class="nota">
-<b>Por qué no se proyecta con el ratio medido.</b> Cuatro razones para esperar que caiga: los bloques de
-componentes exigen comportamiento táctil en tablet real (probar en hardware no se acelera escribiendo código
-más rápido); el bloque de infraestructura es depuración remota; el cuello de botella pasa a ser el número de
-decisiones a tomar y verificar, no las líneas de código; y la gestión del proyecto se comprime poco.
-<b>La segunda medición útil es el cierre del Bloque 2.</b>
-</div>
+<section>
+<h2>Después de marzo de 2027<span class="n" id="n-despues"></span></h2>
+<div id="despues"></div>
 </section>
 
-<!-- ============ 4. CALENDARIO ============ -->
-<section data-v="ambos">
-<h2>Calendario de bloques<span class="aud">Todos</span></h2>
-<div class="tl" id="timeline"></div>
-<div class="tlejes"><div></div><div class="tlmeses" id="tlmeses"></div></div>
-<p class="leyenda">
-<span class="sw" style="background:var(--teal)"></span>Cerrado
-&nbsp;&nbsp;<span class="sw" style="background:var(--teal-cl);border-color:var(--teal)"></span>Planificado
-&nbsp;&nbsp;<span class="sw" style="background:var(--ambar-cl);border-color:var(--ambar)"></span>Diferible
-&nbsp;&nbsp;<span class="sw" style="background:var(--rojo)"></span>Hito comprometido
-&nbsp;&nbsp;<span class="sw" style="background:var(--tinta)"></span>Hoy
-</p>
+<section>
+<h2>Hecho<span class="n" id="n-hecho"></span></h2>
+<div id="hecho"></div>
 </section>
 
-<!-- ============ 5. LÍNEA DE CONTENIDO ============ -->
-<section data-v="ambos">
-<h2>Línea de contenido<span class="aud">Contenido · Dirección</span></h2>
-<p>El desarrollo y la producción de contenido son <b>dos carriles paralelos</b>. El sistema puede estar
-terminado y el piloto igual no ocurrir si no hay una unidad ensamblada que cargar.</p>
-<div id="contenido"></div>
-</section>
-
-<!-- ============ 6. TABLERO DE TAREAS ============ -->
-<section data-v="full">
-<h2>Tablero de tareas<span class="aud">Desarrollo</span></h2>
-<p>Las 41 tareas del plan con su criterio de término. Cada tarea se cierra solo con su criterio verificado en
-el navegador real; un commit por tarea. <b>Esta sección es el detalle de ejecución</b> — el avance agregado
-está en el calendario de arriba.</p>
-<div id="tablero"></div>
-</section>
-
-<!-- ============ 7. RIESGOS ============ -->
-<section data-v="ambos">
-<h2>Riesgos vivos<span class="aud">Dirección</span></h2>
-<table class="riesgos"><thead><tr><th style="width:22%">Riesgo</th><th style="width:11%">Nivel</th><th>Mitigación y detonante de acción</th></tr></thead>
-<tbody id="riesgos"></tbody></table>
-</section>
-
-<!-- ============ 8. PENDIENTES ============ -->
-<section data-v="ambos">
-<h2>Decisiones y verificaciones pendientes<span class="aud">Dirección</span></h2>
-<div id="pendientes"></div>
-</section>
-
-<!-- ============ 9. HIGIENE DEL PLAN ============ -->
-<section data-v="full">
-<h2>Inconsistencias detectadas en el plan<span class="aud">Desarrollo</span></h2>
-<p>Encontradas al cruzar el plan técnico con el registro de horas. No cambian el rumbo, pero desalinean las
-cifras que se comunican. Se quitan de aquí cuando se corrijan en los documentos fuente.</p>
-<div id="higiene"></div>
-</section>
-
-<footer id="pie"></footer>
 </div>
 
 <script>
 /* ═══════════════════════════════════════════════════════════════════
-   DATOS — esto es lo único que hay que editar al cerrar cada tarea.
-   Estados de tarea: "done" | "wip" | "todo" | "cut"
+   DATOS — lo único que se edita. Al cerrar una tarea: e:"done" y la
+   fecha del día en actualizado y hoy.
+   Estados de tarea: "done" | "wip" | "todo" | "cut" (descartada, no se muestra).
+   Una tarea cuyo título empieza con "Después de marzo de 2027" va a su
+   propia sección.
    ═══════════════════════════════════════════════════════════════════ */
 const DATOS = {
-  actualizado: "2026-12-01",
-  hoy:         "2026-12-01",   // dejar igual a actualizado; permite congelar el panel para imprimir
-  semana1:     "2026-07-27",   // lunes de la semana 1 del plan
-  piloto:      "2026-10-05",   // Prueba 1 en IV medio (antes: piloto 2 basico 2 nov)
-  mvp:         "2026-11-09",   // Prueba 2 en IV medio: el curso egresa a mediados de nov
-  velocidadDefault: 13.5,
-  horasGestion: 0,   // D21: la gestion deja de competir con las horas de desarrollo
-
+  actualizado: "2026-12-09",
+  hoy:         "2026-12-09",
   bloques: [
     { id:"B0", nombre:"Slice vertical", ini:"2026-08-03", fin:"2026-08-04", real:6,
       nota:"Cerrado en 2 días de calendario. Incluye instalación de Docker, cuenta de repositorio y decisiones tomadas sobre la marcha.",
@@ -394,7 +236,7 @@ const DATOS = {
         {id:"T29.5", t:"generar_ficha, el camino de vuelta del conversor (C37, sesión nocturna 2-3 sep)", h:4, e:"wip", c:"generar_ficha → convertir_ficha reproduce el mismo JSON para TODA lección de content/, no solo para la fixture l9 — hoy solo l9 lo hace: las otras 6 lecciones fallan por falta de «Versión:» en su JSON (D30/D72 nunca se les aplicó) y quedan como hallazgo, no como defecto del comando"}
       ]},
 
-    { id:"B10", nombre:"Reportería", ini:"2026-09-14", fin:"2027-02-28", real:null, llevado:26.2,
+    { id:"B10", nombre:"Reportería", ini:"2026-09-14", fin:"2027-02-28", real:null,
       nota:"D195, 23 nov 2026: el tiempo de conexión, la planificación por semana y el correo al apoderado (T10.1, T10.3 y T10.5 a T10.8, 24,5 h) se construyen después de marzo de 2027, sin fecha; siguen aprobadas. En enero y febrero no se trabaja. Prioridad de dirección. No se hace de corrido: la fase 1 va antes de la prueba de octubre y la fase 2 antes de la de noviembre. La regla central del módulo viene de un fracaso real: el avance se mide por unidad y lección, nunca por objetivo de aprendizaje, que es lo que volvió inservible el panel anterior del colegio. T10.0 se retiró de esta lista (C-3, auditoría del 28 ago 2026): era la misma tarea que T6.0, movida por D35 el 24 de agosto y ya cerrada en el Bloque 6 — este bloque la contaba dos veces.",
       tareas:[
         {id:"T10.1", t:"Después de marzo de 2027 (D195) · Permiso de UTP y medición de tiempo de conexión",          h:4.5,e:"todo", c:"Una hora de clase queda registrada como una fila con los minutos conectados, no como sesenta registros"},
@@ -420,7 +262,7 @@ const DATOS = {
         {id:"T10.21",t:"La base del logro al tocar la cifra: maqueta y construcción", h:2.5, e:"done", c:"La cifra que aparece coincide con el recálculo independiente"}
       ]},
 
-    { id:"B8", nombre:"Módulo de evaluación", ini:"2026-09-07", fin:"2026-11-13", real:null, llevado:105.8,
+    { id:"B8", nombre:"Módulo de evaluación", ini:"2026-09-07", fin:"2026-11-13", real:null,
       hito:"Prueba 2 · con nota",
       nota:"Replanteado el 30 sep 2026 (D133/C26, 83 h): reemplaza a Santillana Pleno. Primero una rebanada de punta a punta (T8.6, T8.9, T8.10, T8.11 y T8.14 en su versión delgada), luego el ensayo técnico con IV medio en octubre (T8.20) y después se ensancha. Ninguna pantalla se construye sin maqueta aprobada por Claudio (D135). La Prueba 2 de noviembre depende de este bloque (R10).",
       tareas:[
@@ -489,7 +331,7 @@ const DATOS = {
         {id:"T11.26", t:"Vigilancia de roles: gobierno/test_roles.py (D182 punto 13)", h:2.5, e:"done", c:"Un permiso inventado lo pone en rojo; una C sin línea Roles: lo pone en rojo"},
         {id:"T11.27", t:"El rol manda sobre la asignación docente (D188)", h:3, e:"done", c:"Quien pierde Profesor no aparece como profesora ni jefa en ninguna pantalla; la ficha del curso la marca; nada se borra y vuelve con el rol"},
       ]},
-    { id:"B9", nombre:"Producción 2027", ini:"2026-11-20", fin:"2026-12-31", real:null, llevado:6.9,
+    { id:"B9", nombre:"Producción 2027", ini:"2026-11-20", fin:"2026-12-31", real:null,
       nota:"D195, 23 nov 2026: se construye en la semana del 20 al 27 nov 2026; el cierre del año 2026 (export_year con la purga) es una operación de fines de diciembre y T9.3 va después de marzo de 2027. Texto anterior: Ventana dic 2026 – mar 2027: purga anual, ActivityReport por matrícula, filtro de período y consulta agregada de biblioteca. Añadido al panel el 3 sep 2026 (C-4, auditoría del 28 ago): existía en el Plan Técnico y no figuraba aquí. T9.1 se adelantó al Bloque 7 como T8.0 (D69, cerrada) y T9.5 ya se ejecutó como D29/T6.0 (Bloque 6, cerrada) — ninguna de las dos se cuenta de nuevo en este bloque.",
       tareas:[
         {id:"T9.2", t:"Definir el alcance de la purga anual y construir manage.py export_year (volcado + purga)", h:2,   e:"done", c:"Se exporta un año completo a archivo, se purga, y el archivo permite reconstruir lo exportado"},
@@ -508,7 +350,12 @@ const DATOS = {
         {id:"T12.4", t:"Marcas dentro de texto: enlace con URL validada y vocabulario",                       h:9,   e:"cut", c:"`vocabulario` ya construida (C28-d, 2 sep). `enlace` DESCARTADO por decisión de Claudio el 3 sep 2026 (C28-resto): no se construye en esta ronda, sin política de dominios escrita"},
         {id:"T12.5", t:"Visor: zoom de figuras y volver arriba (la barra de página siguiente se retiró el 8 sep)",  h:4.5, e:"done", c:"Verificado en tablet y teléfono: la Prueba es BYOD. Construido y verificado en navegador de escritorio real contra contenido real (mat-4m-2026) el 3 sep 2026, con 3 E2E; falta la verificación táctil en tablet/teléfono que este criterio exige -- no se cierra hasta entonces (D94)"},
         {id:"T12.6", t:"Fondo fotográfico declarable por página, lección o unidad",                           h:5,   e:"done", c:"El tratamiento visual lo fija el sistema (D50): foto difuminada detrás del panel, gradiente de asignatura intacto. La foto entra con derechos declarados (R9, campo opcional). Falta la integración con la ficha del creador, decisión de Claudio"},
-        {id:"T12.7", t:"El color del libro en tres capas: paleta por área con contraste AA, sepia y ámbar por función (D102, C36)", h:2.5, e:"done", c:"La misma página en Matemática y en Lenguaje: identidad distinta, función igual, contraste AA medido en el lector (E2E)"}
+        {id:"T12.7", t:"El color del libro en tres capas: paleta por área con contraste AA, sepia y ámbar por función (D102, C36)", h:2.5, e:"done", c:"La misma página en Matemática y en Lenguaje: identidad distinta, función igual, contraste AA medido en el lector (E2E)"},
+        {id:"T12.8", t:"C79 · Maqueta de Elegir en el texto (D203)", h:1, e:"done", c:"Claudio la aprueba antes de construir la pantalla. Aprobada el 2 dic 2026 (MockUP/D203_Elegir_en_el_texto/)"},
+        {id:"T12.9", t:"C79 · Servidor de elegir_en_texto: validador, conversor, corrector, topes y retroalimentación", h:2.5, e:"wip", c:"La carga rechaza un hueco sin Correcta, con una sola opción o con una correcta que no está entre las opciones; los tres topes devuelven 409; la clave no viaja con la página"},
+        {id:"T12.10", t:"C79 · Libro del estudiante: la lista propia con fórmulas, flotante y táctil", h:3, e:"wip", c:"Las fracciones se ven en la lista, la lista no mueve el texto y al agotar los intentos cada hueco queda marcado, también en tablet"},
+        {id:"T12.11", t:"C79 · Pruebas en el navegador de Elegir en el texto", h:1, e:"wip", c:"En verde, y la matriz del profesor dice terminada · 2 de 3"},
+        {id:"T12.12", t:"C79 · Brief v30, contrato, Guía de Estilo y horas", h:1, e:"wip", c:"La prueba del Brief pasa con el bloque nuevo"},
       ]},
     { id:"BM", nombre:"Repositorio de material", ini:"2026-09-25", fin:"2026-09-30", real:22,
       nota:"CERRADO el 30 sep 2026 (D136): construido y verificado, criterio funcional BM verificado por Claudio con distintos perfiles, suite completa en verde (1833 tests). Unas 22 h reales contra 70 estimadas. T-M.9 (respaldo de los archivos) sale al rearme del servidor (R13) y T-M.11 (política de datos) a gestión con dirección: ningún archivo real entra sin las dos. Los ids T-M.x son los del documento vinculante y se conservan.",
@@ -612,7 +459,7 @@ const DATOS = {
         {id:"T18.31", t:"Flecha y flecha doble en las figuras (RF-PIZ-27)", h:2.5, e:"done", c:"Punta abierta donde termina el trazo, o en los dos extremos"},
         {id:"T18.32", t:"El tamaño del texto se ve en la barra y un texto escrito cambia de tamaño (RF-PIZ-27)", h:2, e:"done", c:"«Agrandar» y «Achicar» junto al texto seleccionado; Deshacer lo cubre"}
       ]},
-    { id:"B17", nombre:"Módulo UTP", ini:"2026-11-10", fin:"2027-02-26", real:null, llevado:47.4,
+    { id:"B17", nombre:"Módulo UTP", ini:"2026-11-10", fin:"2027-02-26", real:null,
       nota:"C62 / D171 (aprobada el 4 nov 2026, 24 h) y C66 / D175 (aprobada el 9 nov 2026, ampliada el 10 nov a 32,5 h). Especificación: Requerimientos_Modulo_UTP_LMS_Nahuel.md v1.5. Fechas provisorias. Primer tramo (T17.2 a T17.7 y T17.13) en construcción desde el 10 nov 2026, en sesiones encadenadas. T17.1 depende de T10.2; T17.12, de la etapa 3 de C59; T17.8, de la sesión de roles (C68).",
       tareas:[
         {id:"T17.1", t:"Inicio de la UTP: celda de pruebas junto a la del libro y avisos (RF-UTP-1 a 4)", h:2.5, e:"done", c:"Con dos pruebas liberadas (50 % y 70 %) y una sin liberar, la celda dice 60 % y «2 pruebas», en ámbar, junto al avance y el logro del libro"},
@@ -638,245 +485,71 @@ const DATOS = {
         {id:"T17.21", t:"La UTP abre una prueba especial y lee los textos (RF-UTP-7; RF-PE-26 v1.11)", h:2, e:"done", c:"La UTP abre la prueba de vocabulario, lee lo que escribió un alumno y su puntaje; no puede corregir y no aparece la nota"}
       ]}
   ],
-
-  contenido: {
-    horasTotales: 300,
-    responsable: "Externo al equipo de desarrollo",
-    desbloqueado: "2026-08-04",
-    detonante: "30 de septiembre sin definir qué se produce por asignatura para marzo",
-    hitos: [
-      {t:"Esquema de página y contrato de datos congelados", e:"done", n:"Entregable listo desde el cierre de la tarea del validador"},
-      {t:"Paquete de creación de contenido y plantillas entregados", e:"wip", n:"Acción de mayor palanca pendiente hoy"},
-      {t:"Lección de 1° medio para el hito del 21 de agosto", e:"wip", n:"La produce Claudio con IA esta semana, no un tercero. Debe evitar fórmulas y gráficos: ese soporte llega en octubre"},
-      {t:"Contenido PAES para las dos pruebas de IV medio", e:"todo", n:"Octubre y noviembre. Lo producen quienes hacen clases en ese curso, que es la mejor situación que ha tenido este proyecto"},
-      {t:"Definir qué se produce por asignatura para marzo", e:"todo", n:"RIESGO PRINCIPAL. Entre una lección de muestra y el año completo hay un orden de magnitud. Sin esta definición no se puede dimensionar ni pedir ayuda"},
-      {t:"Contenido de 6 asignaturas de 1° medio", e:"todo", n:"Del orden de 300 horas de un tercero, en una ventana que cae en vacaciones. Ninguna hora de desarrollo lo compensa"}
-    ]
-  },
-
-  riesgos: [
-    {r:"El contenido de las 6 asignaturas de marzo no existe", n:"a",
-     m:"<b>Es la única restricción real del proyecto desde el 17 de agosto.</b> Seis asignaturas de 1° medio son del orden de <b>300 horas</b> de trabajo de un tercero, en una ventana que cae entre diciembre y febrero con el colegio en vacaciones, y a cargo de quien aún no entrega una lección válida. <b>Ninguna hora de desarrollo compensa esto.</b> <b>Detonante:</b> 30 de septiembre sin definir qué se produce por asignatura."},
-    {r:"Propiedad intelectual sin definir sobre un producto vendible", n:"a",
-     m:"Dirección declaró el sistema vendible a otros colegios. Hoy el repositorio está en una cuenta personal y no hay ningún documento sobre a quién pertenece el software ni el contenido. <b>Cada semana de desarrollo aumenta el valor de algo cuya propiedad nadie definió.</b> No es un problema técnico y no se resuelve construyendo."},
-    {r:"La ventana de validación se cierra sola", n:"a",
-     m:"Las dos pruebas con estudiantes caben entre octubre y mediados de noviembre <b>porque IV medio egresa</b>. No es un plazo administrativo: el curso deja de existir. Si la primera se corre de fecha, la segunda se comprime; si se corren las dos, no hay con quién probar hasta marzo."},
-    {r:"Tablet real distinta del navegador de escritorio", n:"m",
-     m:"Toque, voz sintetizada, lienzo y teclado en pantalla se comportan distinto. <b>Hay cinco verificaciones acumuladas en tablet física y ninguna hecha todavía</b> (emparejar, lectura asistida, trazado, dibujo y grabación de voz); dejarlas todas para el QA final concentra el riesgo justo antes del piloto. <b>Detonante:</b> cualquier componente que funcione en escritorio y no en tablet."},
-    {r:"Roles concentrados en una sola persona", n:"a",
-     m:"Gestión, desarrollo e infraestructura compiten por las mismas horas. Las 42 h de gestión están cuantificadas aparte y no se financian con horas de desarrollo sin decisión explícita."},
-    {r:"La vista central se renderiza en el cliente", n:"m",
-     m:"Es la capa más frágil y no se cubre con las pruebas habituales del servidor. Mitigado con pruebas de navegador automatizadas desde el primer bloque. <b>Ya materializado y contenido.</b>"},
-    {r:"Memoria del servidor compartido", n:"m",
-     m:"El servidor aloja otro sitio además del panel de administración. Se mide la memoria libre real antes de comprometerse, en la primera tarea del despliegue."}
-  ],
-
-  pendientes: [
-    {t:"En qué consiste la prueba de octubre", d:"¿Una clase o una secuencia? ¿Cuántos estudiantes y en qué dispositivos? ¿Qué se considera éxito? ¿Qué contenido PAES exactamente? Sin criterio escrito antes de correrla, la prueba produce anécdotas en vez de decisiones. Vence el 5 de septiembre, un mes antes.", quien:"Desarrollo + contenido"},
-    {t:"Autorización del envío semanal a apoderados", d:"Los requerimientos de reportería ya están levantados y estimados. Falta que dirección autorice formalmente el envío de información académica de menores por correo, y que se confirme el encuadre bajo la nueva ley de datos personales, que entra en vigencia el 1 de diciembre de 2026, antes de la puesta en producción.", quien:"Director del colegio"},
-    {t:"Propiedad intelectual del sistema y del contenido", d:"Dirección definió que el sistema es un producto vendible a otros colegios. Falta lo otro: quién es dueño del software y del contenido. Conviene resolverlo mientras es una conversación interna y no un asunto con un cliente de por medio. Aparte: el permiso para parafrasear textos escolares con IA se dio pensando probablemente en uso interno; el escenario comercial es un análisis distinto y conviene reconfirmarlo por escrito.", quien:"Dirección"},
-    {t:"Qué se produce por asignatura para marzo", d:"Una lección de muestra, una unidad completa o el año entero. Entre esas tres respuestas hay un orden de magnitud de diferencia, y de ella depende si el compromiso de marzo es alcanzable. Es la pregunta que hay que llevar a dirección con cifras.", quien:"Dirección + contenido"},
-    {t:"Fuente curricular de enseñanza media", d:"Incorporar al proyecto los Planes y Programas de 1° medio y IV medio y el temario PAES. Sin fuente verificable, el contenido se produce a ojo: es exactamente lo que detectó la auditoría de la primera entrega.", quien:"Desarrollo + contenido"}
-  ],
-
-  higiene: [
-    "El cuadro de conciliación de calendario del plan técnico quedó desactualizado: se calculó antes de las dos reestimaciones a la baja y antes de conocer el costo real del primer bloque. Sus fechas ya no son las vigentes y este panel las reemplaza.",
-    "El Bloque 2 declara 12 h en su encabezado, pero sus cuatro tareas suman 14 h. Este panel usa 14 h.",
-    "El Bloque 5 declara 20 h en su tabla de tareas, cifra anterior a la decisión de dejar la subida de archivos fuera del piloto. La cifra vigente es 14 h y es la que usa este panel.",
-    "El Bloque 0 declara 25 h en su encabezado, pero sus once tareas suman 28,5 h. Este panel usa 28,5 h, que es la suma verificable. Consecuencia: el ratio de velocidad del primer bloque es 4,7× y no 4,2× como quedó anotado en el registro de horas. La conclusión no cambia — sigue sin ser extrapolable — pero conviene alinear ambas cifras.",
-    "El registro de horas del primer bloque es un total informado, sin desglose por tarea, porque se empezó a llevar después de terminarlo. Desde el siguiente bloque se anota por tarea."
-  ]
 };
 
-/* ═══════════════════════════════════════════════════════════════════
-   RENDER — de aquí para abajo no hace falta tocar nada.
-   ═══════════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════════ */
 const $ = s => document.querySelector(s);
-const D = s => new Date(s + "T00:00:00");
 const MES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
-const fFecha = d => `${d.getDate()} ${MES[d.getMonth()]} ${d.getFullYear()}`;
-const fCorta = d => `${d.getDate()} ${MES[d.getMonth()]}`;
-const num = n => (Math.round(n*10)/10).toString().replace(".", ",");
-const dias = (a,b) => Math.round((b-a)/86400000);
+const fecha = new Date(DATOS.actualizado + "T00:00:00");
+$("#fecha-act").textContent = `${fecha.getDate()} ${MES[fecha.getMonth()]} ${fecha.getFullYear()}`;
 
-const HOY = D(DATOS.hoy), PILOTO = D(DATOS.piloto), MVP = D(DATOS.mvp), S1 = D(DATOS.semana1);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const DESPUES = /^Después de marzo de 2027\s*(\([^)]*\))?\s*·\s*/;
+const esDespues = t => DESPUES.test(t.t);
+const titulo = t => t.t.replace(DESPUES, "");
 
-// --- agregados por bloque
+let hechas = 0, falta = 0, despues = 0, cerrados = 0;
 DATOS.bloques.forEach(b => {
-  b.estimado  = b.tareas.reduce((s,t)=>s+t.h, 0);
-  b.pendiente = b.tareas.filter(t=>t.e!=="done" && t.e!=="cut").reduce((s,t)=>s+t.h, 0);
-  b.hechas    = b.tareas.filter(t=>t.e==="done").length;
-  b.vivas     = b.tareas.filter(t=>t.e!=="cut").length;
-  b.estado    = b.pendiente===0 ? "done" : (b.hechas>0 ? "wip" : "todo");
+  const vivas = b.tareas.filter(t => t.e !== "cut");
+  b._hechas  = vivas.filter(t => t.e === "done");
+  b._falta   = vivas.filter(t => t.e !== "done" && !esDespues(t));
+  b._despues = vivas.filter(t => t.e !== "done" && esDespues(t));
+  b._vivas   = vivas.length;
+  hechas += b._hechas.length; falta += b._falta.length; despues += b._despues.length;
+  if (!b._falta.length && !b._despues.length) cerrados++;
 });
-const PEND_PILOTO = DATOS.bloques.filter(b=>!b.opcional).reduce((s,b)=>s+b.pendiente, 0);
-const PEND_MVP    = DATOS.bloques.reduce((s,b)=>s+b.pendiente, 0);
-const REAL_TOTAL  = DATOS.bloques.reduce((s,b)=>s+(b.real||0), 0);
-const EST_CERRADO = DATOS.bloques.filter(b=>b.real!=null).reduce((s,b)=>s+b.estimado, 0);
-const BLOQUES_CERRADOS = DATOS.bloques.filter(b=>b.estado==="done").length;
-const TAREAS_HECHAS    = DATOS.bloques.reduce((s,b)=>s+b.hechas, 0);
-const TAREAS_VIVAS     = DATOS.bloques.reduce((s,b)=>s+b.vivas, 0);
 
-$("#fecha-act").textContent = fFecha(D(DATOS.actualizado));
+const conFalta   = DATOS.bloques.filter(b => b._falta.length);
+const conDespues = DATOS.bloques.filter(b => b._despues.length);
 
-// --- 1. hitos
-function pintarHitos(){
-  const semRestantes = dias(HOY, PILOTO)/7;
-  const necesarias = PEND_PILOTO/semRestantes;
-  const clase = necesarias > 12 ? "riesgo" : (necesarias > 9 ? "alerta" : "");
-  $("#hitos").innerHTML = `
-    <div class="hito"><div class="k">Piloto comprometido</div><div class="v">${fCorta(PILOTO)}</div>
-      <div class="n">${dias(HOY,PILOTO)} días · ${num(semRestantes)} semanas</div></div>
-    <div class="hito"><div class="k">Avance de desarrollo</div><div class="v">${Math.round(REAL_TOTAL/(REAL_TOTAL+PEND_MVP)*100)} %</div>
-      <div class="n">${BLOQUES_CERRADOS} de ${DATOS.bloques.length} bloques cerrados · ${TAREAS_HECHAS} de ${TAREAS_VIVAS} tareas</div></div>
-    <div class="hito ${clase}"><div class="k">Ritmo necesario</div><div class="v">${num(necesarias)} h</div>
-      <div class="n">por semana, solo desarrollo, para llegar al piloto</div></div>
-    <div class="hito ${clase}"><div class="k">Con gestión incluida</div><div class="v">${num(necesarias + DATOS.horasGestion/semRestantes)} h</div>
-      <div class="n">por semana, sumando las ${DATOS.horasGestion} h de gestión del proyecto</div></div>`;
+$("#cifras").innerHTML = `
+  <div class="cifra"><div class="k">Tareas hechas</div><div class="v">${hechas}</div>
+    <div class="d">${cerrados} de ${DATOS.bloques.length} bloques cerrados</div></div>
+  <div class="cifra falta"><div class="k">Por programar</div><div class="v">${falta}</div>
+    <div class="d">en ${conFalta.length} bloque${conFalta.length===1?"":"s"}</div></div>
+  <div class="cifra despues"><div class="k">Después de marzo 2027</div><div class="v">${despues}</div>
+    <div class="d">aprobadas, sin fecha</div></div>`;
+
+const filaAbierta = t => `<li><span class="tid">${esc(t.id)}</span>
+  <span>${esc(titulo(t))}<span class="crit">${esc(t.c || "")}</span></span>
+  <span class="pill ${t.e === "wip" ? "wip" : "todo"}">${t.e === "wip" ? "En curso" : "Pendiente"}</span></li>`;
+
+function tarjeta(b, lista){
+  const pct = b._vivas ? Math.round(b._hechas.length / b._vivas * 100) : 0;
+  return `<div class="bloque"><div class="bcab">
+      <span class="nom">${esc(b.id)} · ${esc(b.nombre)}</span>
+      <span class="cuenta">${b._hechas.length} de ${b._vivas} hechas</span>
+      <span class="barra"><i style="width:${pct}%"></i></span></div>
+    <ul class="tareas">${lista.map(filaAbierta).join("")}</ul></div>`;
 }
 
-// --- 2. proyección
-function proyectar(){
-  const v = parseFloat($("#vel").value);
-  const conB8 = $("#b8").checked, conG = $("#gest").checked;
-  $("#vel-v").textContent = num(v) + " h";
-  let horas = conB8 ? PEND_MVP : PEND_PILOTO;
-  if (conG) horas += DATOS.horasGestion;
-  const semanas = horas / v;
-  const fin = new Date(HOY.getTime() + semanas*7*86400000);
-  const meta = conB8 ? MVP : PILOTO;
-  const holgura = dias(fin, meta);
-  const etiqueta = conB8 ? `Prueba 2 (${fCorta(MVP)})` : `Prueba 1 (${fCorta(PILOTO)})`;
-  let cls, msg;
-  if (holgura >= 14)      { cls="";       msg=`<b>Llega con holgura.</b> Terminas el ${fFecha(fin)}, ${holgura} días antes de la ${etiqueta}.`; }
-  else if (holgura >= 0)  { cls="alerta"; msg=`<b>Llega al filo.</b> Terminas el ${fFecha(fin)}, apenas ${holgura} día${holgura===1?"":"s"} antes de la ${etiqueta}. Sin margen para un imprevisto.`; }
-  else                    { cls="riesgo"; msg=`<b>No llega.</b> Terminas el ${fFecha(fin)}, ${-holgura} días después de la ${etiqueta}.`; }
-  $("#veredicto").className = "veredicto " + cls;
-  $("#veredicto").innerHTML = `${msg}<br><span style="color:var(--gris);font-size:13px">
-    ${num(horas)} h pendientes ÷ ${num(v)} h/semana = ${num(semanas)} semanas${conG?" · incluye gestión":""}${conB8?"":" · sin módulo de evaluación"}</span>`;
-}
+$("#n-falta").textContent = `· ${falta} tareas`;
+$("#falta").innerHTML = conFalta.length
+  ? conFalta.map(b => tarjeta(b, b._falta)).join("")
+  : `<p class="vacio">Nada pendiente.</p>`;
 
-// --- 3. barras de horas
-function pintarBarras(){
-  // Un bloque abierto lleva `llevado:` (horas del registro hasta hoy) en vez de
-  // `real:`. Se dibuja en otro tono y no entra en EST_CERRADO ni en REAL_TOTAL.
-  const max = Math.max(...DATOS.bloques.map(b=>Math.max(b.estimado, b.real||0, b.llevado||0)));
-  $("#barras").innerHTML = DATOS.bloques.map(b=>{
-    const est = b.estimado/max*100;
-    const abierto = b.real==null && b.llevado!=null;
-    const h = b.real!=null ? b.real : (abierto ? b.llevado : null);
-    const ancho = h!=null ? h/max*100 : 0;
-    const excede = h!=null && h > b.estimado;
-    const cifra = b.real!=null ? `<b>${num(b.real)}</b> / ${num(b.estimado)} h`
-                : abierto ? `<span title="Bloque abierto: horas registradas hasta hoy">${num(b.llevado)} / ${num(b.estimado)} h</span>`
-                : `— / ${num(b.estimado)} h`;
-    return `<div class="fila">
-      <div class="nom">${b.id} · ${b.nombre}</div>
-      <div class="pista">
-        <div class="est" style="width:${est}%"></div>
-        ${h!=null?`<div class="real ${abierto?"llevado":""} ${excede?"excede":""}" style="width:${ancho}%"></div>`:""}
-      </div>
-      <div class="cifra">${cifra}</div>
-    </div>`;
-  }).join("") + `<div class="fila" style="border-top:1px solid var(--linea);margin-top:8px;padding-top:10px">
-      <div class="nom"><b>Medido hasta hoy</b></div>
-      <div class="pista"><div class="est" style="width:100%"></div>
-        <div class="real" style="width:${REAL_TOTAL/EST_CERRADO*100}%"></div></div>
-      <div class="cifra"><b>${num(REAL_TOTAL)}</b> / ${num(EST_CERRADO)} h</div>
-    </div>`;
-}
+$("#n-despues").textContent = `· ${despues} tareas`;
+$("#despues").innerHTML = conDespues.length
+  ? conDespues.map(b => tarjeta(b, b._despues)).join("")
+  : `<p class="vacio">Nada.</p>`;
 
-// --- 4. timeline
-function pintarTimeline(){
-  const ini = S1;
-  const fin = new Date(D("2027-03-31"));
-  const total = dias(ini, fin);
-  const pos = d => dias(ini, d)/total*100;
-  $("#timeline").innerHTML = DATOS.bloques.map(b=>{
-    // 29 ago 2026: antes se derivaba de semIni/semFin contra semana1. Las
-    // semanas se desincronizaron dos veces porque cada bloque nuevo entraba
-    // con numeros a ojo: el panel mostraba bloques CERRADOS EN AGOSTO como si
-    // ocurrieran en octubre y noviembre. Una fecha se verifica contra el
-    // calendario; un numero de semana no.
-    const bi = D(b.ini);
-    const bf = D(b.fin);
-    const cls = b.estado==="done" ? "hecho" : (b.opcional ? "opc" : "");
-    const pct = Math.round(b.hechas/b.vivas*100);
-    return `<div class="tlfila">
-      <div class="nom" style="font-size:13px;color:var(--tinta2)">${b.id} · ${b.nombre}
-        <span style="color:var(--gris);font-size:11px">${pct}%</span></div>
-      <div class="tlpista"><div class="tlbar ${cls}" style="left:${pos(bi)}%;width:${pos(bf)-pos(bi)}%">${b.hito||""}</div></div>
-    </div>`;
-  }).join("") + `
-    <div class="marca hoy"    style="left:calc(172px + 10px + (100% - 182px) * ${pos(HOY)/100})" title="Hoy"></div>
-    <div class="marca"        style="left:calc(172px + 10px + (100% - 182px) * ${pos(PILOTO)/100})" title="Piloto"></div>
-    <div class="marca"        style="left:calc(172px + 10px + (100% - 182px) * ${pos(MVP)/100})" title="MVP"></div>`;
-  let m = "";
-  for (let i=6; i<=11; i++){
-    const d = new Date(2026, i, 1);
-    if (d < ini || d > fin) continue;
-    m += `<div class="tlmes" style="left:${pos(d)}%">${MES[i]}</div>`;
-  }
-  $("#tlmeses").innerHTML = m;
-}
-
-// --- 5. contenido
-function pintarContenido(){
-  const c = DATOS.contenido;
-  const hechos = c.hitos.filter(h=>h.e==="done").length;
-  $("#contenido").innerHTML = `
-    <div class="hitos" style="margin-top:14px">
-      <div class="hito ${hechos<2?"alerta":""}"><div class="k">Esfuerzo estimado</div><div class="v">${c.horasTotales} h</div>
-        <div class="n">${c.responsable}</div></div>
-      <div class="hito"><div class="k">Estado</div><div class="v">${hechos}/${c.hitos.length}</div>
-        <div class="n">hitos de contenido alcanzados</div></div>
-      <div class="hito riesgo"><div class="k">Detonante de acción</div><div class="v" style="font-size:16px;line-height:1.3;margin-top:8px">${c.detonante}</div>
-        <div class="n">Si se cumple, se recorta a una unidad</div></div>
-    </div>
-    <table style="margin-top:12px"><thead><tr><th>Hito de la línea de contenido</th><th style="width:120px">Estado</th></tr></thead><tbody>
-    ${c.hitos.map(h=>`<tr class="${h.e==="done"?"hecha":""}"><td>${h.t}<span class="crit">${h.n}</span></td>
-      <td><span class="pill ${h.e}">${h.e==="done"?"Listo":h.e==="wip"?"En curso":"Pendiente"}</span></td></tr>`).join("")}
-    </tbody></table>`;
-}
-
-// --- 6. tablero
-function pintarTablero(){
-  $("#tablero").innerHTML = DATOS.bloques.map(b=>{
-    const et = b.estado==="done"?"Cerrado":b.estado==="wip"?"En curso":"Pendiente";
-    return `<details ${b.estado==="wip"?"open":""}>
-      <summary>${b.id} · ${b.nombre}
-        <span style="font-weight:400;color:var(--gris);font-size:13px">
-          ${b.hechas}/${b.vivas} tareas · ${num(b.estimado)} h${b.real!=null?` · real ${num(b.real)} h`:""}${b.opcional?" · diferible":""}</span>
-        <span class="pill ${b.estado}">${et}</span></summary>
-      ${b.nota?`<div style="padding:0 14px 10px;font-size:13px;color:var(--tinta2)">${b.nota}</div>`:""}
-      <table><thead><tr><th>Id</th><th>Tarea y criterio de término</th><th style="text-align:right">Horas</th></tr></thead><tbody>
-      ${b.tareas.map(t=>`<tr class="${t.e==="done"?"hecha":t.e==="cut"?"cortada":""}">
-        <td class="id">${t.id}</td>
-        <td>${t.t}<span class="crit">${t.c}</span></td>
-        <td class="h">${t.e==="cut"?"—":num(t.h)+" h"}</td></tr>`).join("")}
-      </tbody></table></details>`;
-  }).join("");
-}
-
-// --- 7 a 9
-function pintarResto(){
-  $("#riesgos").innerHTML = DATOS.riesgos.map(r=>{
-    const txt = r.n==="a"?"Alto":r.n==="m"?"Medio":"Bajo";
-    return `<tr><td><b>${r.r}</b></td><td><span class="sem ${r.n}"></span>${txt}</td><td>${r.m}</td></tr>`;
-  }).join("");
-  $("#pendientes").innerHTML = DATOS.pendientes.map(p=>
-    `<div class="nota ojo"><b>${p.t}</b> <span style="color:var(--gris);font-size:12px">· ${p.quien}</span><br>${p.d}</div>`).join("");
-  $("#higiene").innerHTML = "<ul>" + DATOS.higiene.map(h=>`<li>${h}</li>`).join("") + "</ul>";
-  $("#pie").innerHTML = `Panel generado a partir del plan técnico de construcción y del registro de horas del proyecto.
-    Las horas pendientes son estimaciones del plan, no compromisos. Actualizado el ${fFecha(D(DATOS.actualizado))}.`;
-}
-
-// --- 10. conmutador de vista (híbrido: hitos por defecto, detalle a un clic)
-
-pintarHitos(); pintarBarras(); pintarTimeline(); pintarContenido(); pintarTablero(); pintarResto();
-$("#vel").value = DATOS.velocidadDefault;
-["#vel","#b8","#gest"].forEach(s => $(s).addEventListener("input", proyectar));
-proyectar();
+$("#n-hecho").textContent = `· ${hechas} tareas`;
+$("#hecho").innerHTML = DATOS.bloques.filter(b => b._hechas.length).map(b => {
+  const cerrado = !b._falta.length && !b._despues.length;
+  return `<details><summary><span class="nom">${esc(b.id)} · ${esc(b.nombre)}</span>
+      <span class="cuenta">${b._hechas.length} de ${b._vivas}</span>${cerrado ? `<span class="cerrado">Cerrado</span>` : ""}</summary>
+    <ul class="tareas">${b._hechas.map(t => `<li><span class="tid">${esc(t.id)}</span><span>${esc(titulo(t))}</span></li>`).join("")}</ul></details>`;
+}).join("");
 </script>
 </body>
 </html>
