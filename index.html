@@ -92,8 +92,8 @@ details ul.tareas li{grid-template-columns:64px 1fr;color:var(--tinta2)}
    propia sección.
    ═══════════════════════════════════════════════════════════════════ */
 const DATOS = {
-  actualizado: "2026-12-10",
-  hoy:         "2026-12-10",
+  actualizado: "2026-12-22",
+  hoy:         "2026-12-22",
   bloques: [
     { id:"B0", nombre:"Slice vertical", ini:"2026-08-03", fin:"2026-08-04", real:6,
       nota:"Cerrado en 2 días de calendario. Incluye instalación de Docker, cuenta de repositorio y decisiones tomadas sobre la marcha.",
@@ -356,6 +356,11 @@ const DATOS = {
         {id:"T12.10", t:"C79 · Libro del estudiante: la lista propia con fórmulas, flotante y táctil", h:3, e:"wip", c:"Las fracciones se ven en la lista, la lista no mueve el texto y al agotar los intentos cada hueco queda marcado, también en tablet"},
         {id:"T12.11", t:"C79 · Pruebas en el navegador de Elegir en el texto", h:1, e:"wip", c:"En verde, y la matriz del profesor dice terminada · 2 de 3"},
         {id:"T12.12", t:"C79 · Brief v30, contrato, Guía de Estilo y horas", h:1, e:"wip", c:"La prueba del Brief pasa con el bloque nuevo"},
+        {id:"T12.13", t:"C80 · Maqueta de la imagen animada (D205)", h:0.5, e:"done", c:"Claudio la aprueba antes de construir la pantalla. Aprobada el 17 dic 2026 (MockUP/D205_Imagen_animada/)"},
+        {id:"T12.14", t:"C80 · Carga del GIF: conversión a WebP, tope de 1 MB y fondo sin GIF", h:2.5, e:"done", c:"La carga rechaza un GIF que convertido pasa de 1 MB, un GIF de fondo y un PNG renombrado .gif; el libro sirve el WebP"},
+        {id:"T12.15", t:"C80 · Libro del estudiante: el botón para detener y reanudar la animación", h:2, e:"done", c:"El botón detiene y reanuda y tocar la imagen la amplía, también en tablet"},
+        {id:"T12.16", t:"C80 · Pruebas en el navegador de la imagen animada", h:1, e:"done", c:"En verde: detener y reanudar, zoom, movimiento reducido y dos asignaturas"},
+        {id:"T12.17", t:"C80 · Brief, Guía de Estilo y horas", h:1, e:"done", c:"La prueba del Brief pasa con el GIF"},
       ]},
     { id:"BM", nombre:"Repositorio de material", ini:"2026-09-25", fin:"2026-09-30", real:22,
       nota:"CERRADO el 30 sep 2026 (D136): construido y verificado, criterio funcional BM verificado por Claudio con distintos perfiles, suite completa en verde (1833 tests). Unas 22 h reales contra 70 estimadas. T-M.9 (respaldo de los archivos) sale al rearme del servidor (R13) y T-M.11 (política de datos) a gestión con dirección: ningún archivo real entra sin las dos. Los ids T-M.x son los del documento vinculante y se conservan.",
